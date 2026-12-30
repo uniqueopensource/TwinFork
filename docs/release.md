@@ -20,7 +20,7 @@ The signing job prepares a Git source archive, the npm tarball, a tap formula an
 
 1. Confirm the repository and tap names in the manifests. They default to `uniqueopensource/TwinFork` and `uniqueopensource/homebrewtwinfork`. Restrict writes to version tags and configure a protected GitHub environment named `release`.
 2. Register twinforkshim, twinforkcore, twinforkmcp, twinforkcli and @uniqueoss/twinfork. Configure each registry's trusted publisher for the repository, `release.yml` and the environment. First publication can require an initial owner setup at the registry. Never store npm or Cargo credentials in this source tree.
-3. Register the `uniqueoss` publisher on both editor registries. Configure the GitHub environment secrets `VSCE_PAT` and `OVSX_PAT`. Set `DOCKERHUB_USERNAME`, `DOCKERHUB_TOKEN`, the variable `DOCKERHUB_NAMESPACE`, and a narrow `HOMEBREW_TAP_TOKEN` for the formula repository.
+3. Register the `uniqueoss` publisher on both editor registries. Configure the GitHub environment secrets `VSCE_PAT` and `OVSX_PAT`. Set `DOCKERHUB_TOKEN` and a narrow `HOMEBREW_TAP_TOKEN` for the formula repository.
 4. Confirm the MCP Registry namespace `io.github.uniqueopensource/twinfork` matches the repository owner and the npm package's `mcpName`. The publisher uses GitHub OIDC and the public GHCR image. Make that image readable anonymously before registry submission. The Marketplace listing uses the root action.yml and requires a separate Marketplace release decision.
 5. Run the CI workflow and inspect native tests and built archives. Check GitHub signing identity and published digests before promoting a build. A local artifact from a scratch workspace has no GitHub or Sigstore attestation.
 
