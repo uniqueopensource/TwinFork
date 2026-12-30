@@ -11,7 +11,7 @@ import jsonschema
 
 ROOT = Path(__file__).resolve().parents[1]
 CLI = Path(os.environ.get("TWINFORK_CLI", ROOT / "target/debug/twinfork")).resolve()
-SOURCE = "https://raw.githubusercontent.com/modelcontextprotocol/modelcontextprotocol/main/schema/2026-07-28/schema.json"
+SOURCE = "https://raw.githubusercontent.com/modelcontextprotocol/modelcontextprotocol/2bbace557bbf2cb5d03d6f9b48905415cd7607b0/schema/2026-07-28/schema.json"
 DIGEST = "2e3a8972df2154523045cd33e388f8856b3505cbcd7d38d048f3cd3cf6c5d937"
 path = os.environ.get("MCP_SCHEMA_FILE")
 schema = (
