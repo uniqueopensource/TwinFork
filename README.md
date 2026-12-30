@@ -8,7 +8,7 @@
 [![Open VSX](https://img.shields.io/badge/Open%20VSX-0.1.0-6c42bd)](https://open-vsx.org/extension/uniqueoss/twinfork)
 [![MCP Registry](https://img.shields.io/badge/MCP-Registry-292c34)](https://registry.modelcontextprotocol.io/v0.1/servers/io.github.uniqueopensource%2Ftwinfork/versions/0.1.0)
 [![License MIT](https://img.shields.io/badge/license-MIT-006753)](LICENSE)
-[![Docker](https://img.shields.io/badge/Docker-ready-2496ED?logo=docker&logoColor=white)](https://github.com/uniqueopensource/TwinFork/pkgs/container/twinfork)
+[![Docker pulls](https://img.shields.io/docker/pulls/uniqueoss/twinfork?logo=docker&logoColor=white&label=docker%20pulls&color=2496ED)](https://hub.docker.com/r/uniqueoss/twinfork)
 
 [Setup guide](https://uniqueoss.com/docs/twinfork) · [Copy install commands](https://uniqueoss.com/#twinforkPackages) · [Watch the checkout replay](#replay-a-checkout-in-vs-code) · [Follow the Kafka walkthrough](https://uniqueoss.com/docs/twinfork#rollback)
 
@@ -63,11 +63,11 @@ For Cline, follow the [local MCP setup](llms-install.md). It registers the sampl
 The image includes the sample shop, ready to use:
 
 ```sh
-docker run --rm ghcr.io/uniqueopensource/twinfork:0.1.0 status
-docker run --rm ghcr.io/uniqueopensource/twinfork:0.1.0 --help
+docker run --rm uniqueoss/twinfork:0.1.0 status
+docker run --rm uniqueoss/twinfork:0.1.0 --help
 ```
 
-To use it as a local MCP server, set your client's command to `docker run --rm -i ghcr.io/uniqueopensource/twinfork:0.1.0`.
+To use it as a local MCP server, set your client's command to `docker run --rm -i uniqueoss/twinfork:0.1.0`.
 
 ## Run the example
 
