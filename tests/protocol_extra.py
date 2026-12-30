@@ -8,8 +8,8 @@ import jsonschema
 import http.server, threading, functools
 
 
-def schema(repo, env, hash):
-    url = f"https://raw.githubusercontent.com/modelcontextprotocol/{repo}/main/schema/{VER}/schema.json"
+def schema(repo, commit, env, hash):
+    url = f"https://raw.githubusercontent.com/modelcontextprotocol/{repo}/{commit}/schema/{VER}/schema.json"
     raw = (
         Path(os.environ[env]).read_bytes()
         if env in os.environ
@@ -37,11 +37,13 @@ def validate_redirect(location, expected, state):
 def exercise(cwd, client, document, metadata_cert):
     tasks = schema(
         "ext-tasks",
+        "0d0a6bd4c258b35caa3c810a1dd506cf105b1501",
         "MCP_TASKS_SCHEMA_FILE",
         "bf30afb7ac251e3e22c037b7a685f60ef6603031b5484c0d08b1fa0bbe86d460",
     )
     core = schema(
         "modelcontextprotocol",
+        "2bbace557bbf2cb5d03d6f9b48905415cd7607b0",
         "MCP_SCHEMA_FILE",
         "2e3a8972df2154523045cd33e388f8856b3505cbcd7d38d048f3cd3cf6c5d937",
     )
