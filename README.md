@@ -13,6 +13,8 @@
 
 **Reproduce a failing checkout, isolate the change and replay the shortest failing sequence.**
 
+If TwinFork saves you a debugging session, please [star the repository](https://github.com/uniqueopensource/TwinFork) so other developers can find it. Questions, bug reports and ideas are welcome in [issues](https://github.com/uniqueopensource/TwinFork/issues), and [CONTRIBUTING.md](CONTRIBUTING.md) explains how to build and test.
+
 TwinFork 0.1.0 runs local test environments and replays failing scenarios. Its Rust core serves a CLI, an MCP server, a VS Code extension and a Node-based GitHub Action. Use synthetic test data in a trusted development workspace. The project has no hosted service or required cloud account.
 
 ## Replay a checkout in VS Code
