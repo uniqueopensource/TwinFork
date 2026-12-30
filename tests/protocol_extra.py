@@ -358,6 +358,7 @@ with tempfile.TemporaryDirectory() as temp:
         ).encode()
         (directory / "client.json").write_bytes(doc)
         ctx = ssl.SSLContext(ssl.PROTOCOL_TLS_SERVER)
+        ctx.minimum_version = ssl.TLSVersion.TLSv1_2
         ctx.load_cert_chain(cert, key)
         metadata.socket = ctx.wrap_socket(metadata.socket, server_side=True)
         worker = threading.Thread(target=metadata.serve_forever, daemon=True)

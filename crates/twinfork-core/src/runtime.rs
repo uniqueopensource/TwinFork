@@ -276,7 +276,7 @@ pub fn normalized(sql: &str) -> String {
         .collect::<Vec<_>>()
         .join(" ")
 }
-fn api_key(host: &str, path: &str) -> String {
+fn route_key(host: &str, path: &str) -> String {
     format!(
         "{}{}",
         host.to_ascii_lowercase(),
@@ -315,7 +315,7 @@ pub fn request(
     } else {
         s.method.to_ascii_uppercase()
     };
-    let key = api_key(&host, path);
+    let key = route_key(&host, path);
     if let Some((h, v)) = f.fail_http.as_ref().and_then(|v| v.rsplit_once(':')) {
         if h == host || h == "*" {
             return Ok(http(v.parse()?, json!({"error":"injected failure"})));
@@ -591,7 +591,7 @@ pub fn step(
                 }
                 record["id"] = json!(id);
                 ensure!(
-                    staged.insert(api_key(&s.host, &path), record).is_none(),
+                    staged.insert(route_key(&s.host, &path), record).is_none(),
                     "Duplicate reference"
                 );
             }
@@ -600,7 +600,8 @@ pub fn step(
             Ok(json!({"seeded":count}))
         }
         "seed" => {
-            st.records.insert(api_key(&s.host, &s.path), s.body.clone());
+            st.records
+                .insert(route_key(&s.host, &s.path), s.body.clone());
             Ok(json!({"seeded":true}))
         }
         "enqueue" => {

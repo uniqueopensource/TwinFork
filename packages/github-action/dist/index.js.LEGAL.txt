@@ -1,11 +1,9 @@
 Bundled license information:
 
-undici/lib/fetch/body.js:
-undici/lib/fetch/body.js:
+undici/lib/web/fetch/body.js:
   /*! formdata-polyfill. MIT License. Jimmy Wärting <https://jimmy.warting.se/opensource> */
 
-undici/lib/websocket/frame.js:
-undici/lib/websocket/frame.js:
+undici/lib/web/websocket/frame.js:
   /*! ws. MIT License. Einar Otto Stangvik <einaros@gmail.com> */
 
 normalize-path/index.js:
@@ -77,10 +75,19 @@ archiver/index.js:
    * @copyright (c) 2012-2014 Chris Talkington, contributors.
    */
 
-is-plain-object/dist/is-plain-object.js:
+content-type/dist/index.js:
   /*!
-   * is-plain-object <https://github.com/jonschlinkert/is-plain-object>
-   *
-   * Copyright (c) 2014-2017, Jon Schlinkert.
-   * Released under the MIT License.
+   * content-type
+   * Copyright(c) 2015 Douglas Christopher Wilson
+   * MIT Licensed
    */
+
+@octokit/request-error/dist-src/index.js:
+  /* v8 ignore else -- @preserve -- Bug with vitest coverage where it sees an else branch that doesn't exist */
+
+@octokit/request/dist-bundle/index.js:
+  /* v8 ignore next -- @preserve */
+  /* v8 ignore else -- @preserve */
+
+@octokit/graphql/dist-bundle/index.js:
+  /* v8 ignore if -- @preserve */
