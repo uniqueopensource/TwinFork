@@ -24,6 +24,7 @@ import tempfile
 import time
 import tomllib
 import unittest
+import xml.etree.ElementTree as ET
 import jsonschema
 
 ROOT = Path(__file__).resolve().parents[1]
@@ -944,6 +945,48 @@ print("TLS OK")
             f["file"] for f in report["findings"] if f["code"] == "schema_break"
         }
         self.assertTrue(set(models) <= failures, report["findings"])
+
+    def test_junit(self):
+        source = self.root / "twinfork.scenario.json"
+        scenario = json.loads(source.read_text())
+        filename = 'a & b <"report">.sql'
+        scenario["steps"][0]["file"] = filename
+        source.write_text(json.dumps(scenario))
+        self.call("fork", "candidate", "--offline", "--worktree")
+        path = self.root / "report.xml"
+
+        def check(*args, status):
+            report = self.call(*args, "--junit", path.name, status=status)
+            suite = ET.parse(path).getroot()
+            findings = report["findings"] + report.get("baseline_findings", [])
+            self.assertEqual(suite.tag, "testsuite")
+            self.assertEqual(int(suite.get("failures")), len(findings))
+            cases = suite.findall("testcase")
+            self.assertEqual(len(cases), max(1, len(findings)))
+            self.assertEqual(int(suite.get("tests")), len(cases))
+            self.assertEqual(len({c.get("name") for c in cases}), len(cases))
+            if not findings:
+                self.assertEqual(len(cases[0]), 0)
+            for case, finding in zip(cases, findings):
+                self.assertEqual(case.get("file"), finding["file"])
+                self.assertEqual(int(case.get("line")), finding["line"])
+                failure = case.find("failure")
+                self.assertEqual(failure.get("type"), finding["code"])
+                self.assertEqual(failure.get("message"), finding["message"])
+            return report, {case.get("name") for case in cases}
+
+        check("run", "candidate", status=0)
+        run, names = check("run", "candidate", "--db-deadlock", status=1)
+        self.assertIn(filename, [f["file"] for f in run["findings"]])
+        _, verify = check("verify", "candidate", "--db-deadlock", status=1)
+        self.assertTrue(names.isdisjoint(verify))
+        self.call("inject", "base", "--db-deadlock")
+        diff, _ = check("diff", "base", "candidate", status=1)
+        self.assertTrue(diff["baseline_findings"])
+        self.assertFalse(diff["findings"])
+        check("diff", "base", "candidate", "--db-deadlock", status=1)
+        check("verify", "candidate", status=0)
+        self.call("run", "candidate", "--junit", "missing/report.xml", status=2)
 
     def test_chaos(self):
         r = self.call(

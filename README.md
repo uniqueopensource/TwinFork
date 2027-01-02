@@ -157,6 +157,8 @@ A regular fork shares the parent's immutable data. Use `--worktree` to snapshot 
 
 Use `--json` for machine-readable output, `--verbose` for complete pretty-printed data, `--quiet` to suppress normal output, and `-C PATH` to select a project. MCP reserves stdout for protocol messages. The CLI returns 0 on success, 1 for findings or unmatched replays and 2 for usage or engine errors. A matching replay of a known failure returns 0 and includes the original findings. Run and verification report missing coverage when no fixture or migration was found.
 
+Add `--junit FILE` to `run`, `diff` or `verify` to save JUnit XML alongside the usual output. For example, `twinfork verify candidate --junit report.xml` writes to the current directory. Each finding becomes a failed test case, including baseline findings in a diff. A clean report has one passing case. Missing runtime coverage produces an error case. If the file cannot be written the CLI exits with 2.
+
 ## TwinFork on Glama
 
 [![TwinFork MCP server on Glama](https://glama.ai/mcp/servers/uniqueopensource/TwinFork/badges/score.svg)](https://glama.ai/mcp/servers/uniqueopensource/TwinFork)

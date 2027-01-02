@@ -1,3 +1,5 @@
+mod junit;
+
 use anyhow::{bail, ensure, Context, Result};
 use clap::{Args, Parser, Subcommand};
 use serde_json::{json, Value};
@@ -42,6 +44,23 @@ struct Start {
     /// Read a Git tree instead of the current files
     #[arg(long = "ref")]
     revision: Option<String>,
+}
+#[derive(Args)]
+struct ReportArgs {
+    #[command(flatten)]
+    fault: FaultArgs,
+    /// Also write a JUnit XML report
+    #[arg(long, value_name = "FILE")]
+    junit: Option<PathBuf>,
+}
+impl ReportArgs {
+    fn finish(&self, command: &str, result: Result<Value>) -> Result<Value> {
+        let report = result?;
+        if let Some(path) = &self.junit {
+            junit::write(path, command, &report)?;
+        }
+        Ok(report)
+    }
 }
 #[derive(Args, Default)]
 struct FaultArgs {
@@ -152,14 +171,14 @@ enum Action {
         #[arg(long)]
         commit: bool,
         #[command(flatten)]
-        fault: FaultArgs,
+        report: ReportArgs,
     },
     /// Compare two immutable environments
     Diff {
         base: String,
         head: String,
         #[command(flatten)]
-        fault: FaultArgs,
+        report: ReportArgs,
     },
     /// Check prior queries against new migrations and evaluate invariants
     Verify {
@@ -167,7 +186,7 @@ enum Action {
         #[arg(long)]
         base: Option<String>,
         #[command(flatten)]
-        fault: FaultArgs,
+        report: ReportArgs,
     },
     /// Export recorded traces and local reports for a read-only browser workspace
     Review,
@@ -393,12 +412,24 @@ fn run(cli: &Cli) -> Result<Value> {
         Action::Run {
             name,
             commit,
-            fault,
-        } => e.evaluate(name, None, false, *commit, fault.parse()?.as_ref()),
-        Action::Diff { base, head, fault } => e.diff(base, head, fault.parse()?.as_ref()),
-        Action::Verify { name, base, fault } => {
-            e.evaluate(name, base.as_deref(), true, false, fault.parse()?.as_ref())
+            report,
+        } => report.finish(
+            "run",
+            e.evaluate(name, None, false, *commit, report.fault.parse()?.as_ref()),
+        ),
+        Action::Diff { base, head, report } => {
+            report.finish("diff", e.diff(base, head, report.fault.parse()?.as_ref()))
         }
+        Action::Verify { name, base, report } => report.finish(
+            "verify",
+            e.evaluate(
+                name,
+                base.as_deref(),
+                true,
+                false,
+                report.fault.parse()?.as_ref(),
+            ),
+        ),
         Action::Taint { name } => e.taint(name),
         Action::Inject { name, fault } => e.fault(name, fault.parse()?.unwrap_or_default()),
         Action::Mcp {
